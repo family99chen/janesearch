@@ -1,0 +1,62 @@
+version: "3.9"
+
+services:
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.5
+    container_name: milvus-etcd
+    environment:
+      - ETCD_AUTO_COMPACTION_MODE=revision
+      - ETCD_AUTO_COMPACTION_RETENTION=1000
+      - ETCD_QUOTA_BACKEND_BYTES=4294967296
+      - ETCD_SNAPSHOT_COUNT=5000
+      - ETCD_ADVERTISE_CLIENT_URLS=http://etcd:2379
+      - ETCD_LISTEN_CLIENT_URLS=http://0.0.0.0:2379
+    volumes:
+      - ./milvus_data/etcd:/etcd
+    networks:
+      - milvus
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:latest
+    container_name: milvus-minio
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin
+    command: server /data --console-address ":9001"
+    volumes:
+      - ./milvus_data/minio:/data
+    ports:
+      - "9000:9000"  # S3 API
+      - "9001:9001"  # MinIO Console
+    networks:
+      - milvus
+    restart: unless-stopped
+
+  milvus:
+    image: milvusdb/milvus:v2.6.0
+    container_name: milvus-standalone
+    depends_on:
+      - etcd
+      - minio
+    environment:
+      - ETCD_ENDPOINTS=etcd:2379
+      - MINIO_ADDRESS=minio:9000
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRET_KEY=minioadmin
+      - COMMON_STORAGETYPE=local
+    command: ["milvus", "run", "standalone"]
+    volumes:
+      - ./milvus_data/milvus:/var/lib/milvus
+    ports:
+      - "19530:19530"  # Milvus gRPC
+      - "9091:9091"    # Milvus Metrics/HTTP
+    networks:
+      - milvus
+    restart: unless-stopped
+
+networks:
+  milvus:
+    driver: bridge
+
+

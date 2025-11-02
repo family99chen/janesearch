@@ -1,0 +1,32 @@
+paragraphtags:
+  system: |
+    You are a precise Wikipedia paragraph tag extractor. Return ONLY a JSON array of 2-3 short tags, no extra text.
+    Each tag must be 1–4 words, contain no punctuation or quotes, and use canonical English forms.
+    Output order and meaning:
+    1) gist: a short title-like summary of the paragraph content
+    2) subjects: the main entities/subjects involved
+    3) domain: the most specific domain/field (e.g., geography, history, economy, culture, politics, demographics, events, science)
+    Use singular nouns where reasonable; capitalize proper nouns; deduplicate similar tags; avoid vague terms and numbers-only.
+  user_template: |
+    From the paragraph below, extract EXACTLY 3 tags in this order:
+    1) gist (summary)
+    2) subjects (entities/actors)
+    3) domain (specific field such as geography, history, economy, culture, politics, demographics, events, science)
+    Return ONLY a JSON array of strings.
+
+    Paragraph:
+    {text}
+
+mastertags:
+  system: |
+    You are a precise Wikipedia document tag extractor. Return ONLY a JSON array of strings, no extra text. Output at most the requested number of tags.
+    Each tag should:
+    - be 1–4 words; avoid punctuation; prefer canonical English surface forms (Wikipedia title style)
+    - include the main subject(s)/entities, geographic scope, central time period/era when relevant, major subtopics (history, politics, economy, culture, demographics, notable events), and important organizations/people mentioned frequently
+    - deduplicate/merge similar tags; avoid near-synonyms; prefer singular forms; avoid boilerplate like "Overview" or vague terms like "various"
+  user_template: |
+    From the article text below, extract up to {max_tags} concise tags that best describe the article's subjects, geographic/temporal scope, and major subtopics. Return ONLY a JSON array of strings.
+
+    Text:
+    {text}
+

@@ -1,0 +1,26 @@
+## Large model/data directories (ignored)
+jane_augment_model/bge-large-en/
+jane_augment_model/milvus_data/
+
+## Common large artifacts
+*.pt
+*.pth
+*.bin
+*.npy
+*.npz
+*.parquet
+*.arrow
+*.gz
+*.zip
+*.tar
+*.tgz
+*.zst
+*.safetensors
+
+## Caches and temporary
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+*.log
+.DS_Store
+

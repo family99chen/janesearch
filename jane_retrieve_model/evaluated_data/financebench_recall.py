@@ -1,0 +1,194 @@
+import asyncio
+import argparse
+import json
+import time
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Sequence
+
+
+try:
+    from jane_augment_model.logger import get_logger
+    from jane_augment_model.milvusclient import AsyncMilvusClient
+    from jane_augment_model.embedding import get_model
+    from jane_retrieve_model.retriever import TwoLevelHybridSearcher, extract_texts_with_ids
+except Exception:
+    import sys
+    # 将仓库根目录加入 sys.path，确保脚本直跑时可用包导入
+    ROOT = Path(__file__).resolve().parents[2]
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from jane_augment_model.logger import get_logger  # type: ignore
+    from jane_augment_model.milvusclient import AsyncMilvusClient  # type: ignore
+    from jane_augment_model.embedding import get_model  # type: ignore
+    from jane_retrieve_model.retriever import TwoLevelHybridSearcher, extract_texts_with_ids  # type: ignore
+
+
+LOGGER = get_logger("js_financebench_recall")
+
+
+def _read_jsonl(path: Path, limit: Optional[int] = None) -> List[Dict[str, Any]]:
+    rows: List[Dict[str, Any]] = []
+    with path.open("r", encoding="utf-8") as f:
+        for idx, line in enumerate(f, 1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                obj = json.loads(line)
+                if isinstance(obj, dict):
+                    rows.append(obj)
+            except Exception:
+                LOGGER.error("JSONL 第 %d 行解析失败，已跳过", idx)
+            if limit is not None and len(rows) >= limit:
+                break
+    return rows
+
+
+async def _retrieve_ids_only(searcher: TwoLevelHybridSearcher, query: str, *, top_k: int, collection: str) -> List[dict]:
+    rows = await searcher.search(query=query, top_k=top_k, collection_name=collection)
+    return extract_texts_with_ids(rows, top_k=top_k)
+
+
+async def retrieve_predictions(
+    items: Sequence[Dict[str, Any]],
+    *,
+    concurrency: int,
+    top_k: int,
+    collection: str,
+) -> List[List[dict]]:
+    client = AsyncMilvusClient()
+    embed_model = get_model()
+    searcher = TwoLevelHybridSearcher(embed_model, client)
+
+    sem = asyncio.Semaphore(max(1, concurrency))
+
+    async def _task(obj: Dict[str, Any]) -> List[dict]:
+        q = str(obj.get("question") or obj.get("query") or "").strip()
+        if not q:
+            return []
+        async with sem:
+            return await _retrieve_ids_only(searcher, q, top_k=top_k, collection=collection)
+
+    tasks = [asyncio.create_task(_task(o)) for o in items]
+    return await asyncio.gather(*tasks)
+
+
+def _append_jsonl(path: Path, rows: Sequence[Dict[str, Any]]) -> None:
+    with path.open("a", encoding="utf-8") as f:
+        for obj in rows:
+            f.write(json.dumps(obj, ensure_ascii=False))
+            f.write("\n")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="JaneSearch Recall Evaluate FinanceBench (TwoLevel retriever)")
+    parser.add_argument("--dataset", default=str(Path(__file__).resolve().parents[2] / "financebench" / "financebench_train_clean_nl.jsonl"))
+    parser.add_argument("--output_report", default=str(Path(__file__).with_name("financebench_recall_report.jsonl")))
+    parser.add_argument("--output_summary", default=str(Path(__file__).with_name("financebench_recall_summary.json")))
+    parser.add_argument("--concurrency", type=int, default=8)
+    parser.add_argument("--eval_batch_size", type=int, default=32)
+    parser.add_argument("--top_k", type=int, default=5)
+    parser.add_argument("--collection", default="default")
+    parser.add_argument("--limit", type=int, default=0)
+    args = parser.parse_args()
+
+    ds_path = Path(args.dataset)
+    if not ds_path.exists():
+        raise SystemExit(f"数据集不存在: {ds_path}")
+
+    LOGGER.info("读取数据集：%s", str(ds_path))
+    items = _read_jsonl(ds_path, limit=(args.limit or None))
+    total = len(items)
+    LOGGER.info("样本数：%d", total)
+    if total == 0:
+        raise SystemExit("数据为空，退出")
+
+    out_report = Path(args.output_report)
+    out_summary = Path(args.output_summary)
+    out_report.parent.mkdir(parents=True, exist_ok=True)
+    out_summary.parent.mkdir(parents=True, exist_ok=True)
+    out_report.write_text("", encoding="utf-8")
+
+    eval_bs = max(1, args.eval_batch_size)
+    num_batches = (total + eval_bs - 1) // eval_bs
+    processed = 0
+    hit = 0
+    start_all = time.monotonic()
+
+    for bidx, s in enumerate(range(0, total, eval_bs), 1):
+        e = min(total, s + eval_bs)
+        batch_items = items[s:e]
+
+        LOGGER.info(
+            "[recall-js] 开始批次 %d/%d：范围=[%d,%d) 并发=%d top_k=%d collection=%s",
+            bidx,
+            num_batches,
+            s,
+            e,
+            args.concurrency,
+            args.top_k,
+            args.collection,
+        )
+
+        batch_results: List[List[dict]] = asyncio.run(
+            retrieve_predictions(
+                batch_items,
+                concurrency=args.concurrency,
+                top_k=args.top_k,
+                collection=args.collection,
+            )
+        )
+
+        rows: List[Dict[str, Any]] = []
+        for obj, retrieved in zip(batch_items, batch_results):
+            qid = str(obj.get("financebench_id") or obj.get("id") or "")
+            q = str(obj.get("question") or obj.get("query") or "")
+
+            matched_idx: List[int] = []
+            for i, it in enumerate(retrieved):
+                sid = (it.get("source_doc_id") or "") if isinstance(it, dict) else ""
+                if sid and (qid in sid or sid in qid):
+                    matched_idx.append(i)
+
+            success = 1 if matched_idx else 0
+            hit += success
+            processed += 1
+
+            rows.append(
+                {
+                    "financebench_id": qid,
+                    "question": q,
+                    "retrieved_count": len(retrieved),
+                    "matched_count_by_id": len(matched_idx),
+                    "matched_indices_by_id": matched_idx,
+                    "success": success,
+                }
+            )
+
+        _append_jsonl(out_report, rows)
+        LOGGER.info("[recall-js] 批次 %d/%d 完成：累计 %d/%d，召回率=%.4f", bidx, num_batches, processed, total, (hit / processed) if processed else 0.0)
+
+    recall = (hit / processed) if processed else 0.0
+    duration_ms = int((time.monotonic() - start_all) * 1000)
+    out_summary.write_text(
+        json.dumps(
+            {
+                "total": processed,
+                "hit": hit,
+                "recall": recall,
+                "duration_ms": duration_ms,
+                "top_k": args.top_k,
+                "collection": args.collection,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    LOGGER.info("[recall-js] 汇总写出：%s", str(out_summary))
+
+
+if __name__ == "__main__":
+    main()
+
+

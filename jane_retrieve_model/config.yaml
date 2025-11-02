@@ -1,0 +1,6 @@
+api_base: "https://api.zhizengzeng.com/v1"
+api_key: "sk-zk200fee8578937a24d5206025c1500aaa368ff3f37ca32c"
+enable_expansion: true
+enable_pruning: true
+enable_generator: true
+

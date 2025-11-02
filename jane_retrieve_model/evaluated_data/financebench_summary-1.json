@@ -1,0 +1,16 @@
+{
+  "total": 150,
+  "avg_bertscore_precision": 0.31356333158599836,
+  "avg_bertscore_recall": 0.2160800042251746,
+  "avg_bertscore_f1": 0.2583188296291822,
+  "avg_rougeL_f1": 0.27789368364727207,
+  "gen_duration_ms": 492601,
+  "concurrency": 8,
+  "top_k": 5,
+  "collection": "default",
+  "timeout": 30.0,
+  "bertscore_model": "roberta-large",
+  "num_gpus": 1,
+  "bertscore_batch_size": 32,
+  "eval_batch_size": 8
+}

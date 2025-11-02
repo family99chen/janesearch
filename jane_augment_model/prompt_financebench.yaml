@@ -1,0 +1,24 @@
+paragraphtags:
+  system: |
+    You are a precise paragraph tag extractor. Return ONLY a JSON array of 2-3 strings, no extra text. Each tag should be concise (<= 20 characters), avoid punctuation, and reflect: (a) a title-like summary of the paragraph, (b) the paragraph's main gist, and (c) the key subject(s)/entity(ies). Prefer 3 tags when sufficient information exists; otherwise return 2.
+  user_template: |
+    From the paragraph below, extract 2-3 tags covering: a title-like summary, the main gist, and the involved subject(s)/entity(ies). Return ONLY a JSON array of strings.
+
+    Paragraph:
+    {text}
+
+mastertags:
+  system: |
+    You are a precise tag extractor. Return ONLY a JSON array of strings, no extra text. Output at most the requested number of tags. Each tag should be concise (<= 20 characters), avoid punctuation, and prefer canonical surface forms. Deduplicate similar tags.
+  user_template: |
+    From the document below, extract up to {max_tags} tags that capture:
+    1) subjects/entities (e.g., companies like JPMorgan, organizations, people),
+    2) industry/sector (e.g., finance, mining),
+    3) document type (e.g., financial statement, invoice, bill, research note),
+    4) paragraph-level gist (high-level topics present across paragraphs), and
+    5) other structural cues (e.g., period/timeframe, geography, key metrics, events).
+    Return ONLY a JSON array of strings.
+
+    Text:
+    {text}
+
