@@ -1,0 +1,22 @@
+{
+  "total": 100,
+  "avg_bertscore_precision": 0.8896208846569061,
+  "avg_bertscore_recall": 0.9026875281333924,
+  "avg_bertscore_f1": 0.8954558944702149,
+  "avg_rougeL_f1": 0.4346686951096938,
+  "avg_meteor": 0.0,
+  "avg_bleu": 0.2250350792377844,
+  "avg_semantic_sim": 0.8560889746259686,
+  "gen_duration_ms": 185173,
+  "retriever": "cos",
+  "concurrency": 8,
+  "top_k": 5,
+  "collection": "miniwiki",
+  "timeout": 30.0,
+  "bertscore_model": "roberta-large",
+  "num_gpus": 1,
+  "bertscore_batch_size": 32,
+  "eval_batch_size": 32,
+  "sample": 100,
+  "seed": 42
+}

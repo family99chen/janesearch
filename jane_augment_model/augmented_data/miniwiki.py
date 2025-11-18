@@ -40,31 +40,44 @@ def _load_jsonl(path: Path) -> List[Dict[str, Any]]:
     return items
 
 
-def _extract_passages(corpus_items: Sequence[Dict[str, Any]]) -> List[str]:
-    out: List[str] = []
+def _extract_passages(corpus_items: Sequence[Dict[str, Any]]) -> List[Tuple[str, str]]:
+    """提取 (id, passage) 对，id 统一转为字符串。"""
+    out: List[Tuple[str, str]] = []
     for obj in corpus_items:
         text = str(obj.get("passage") or "").strip()
-        if text:
-            out.append(text)
+        if not text:
+            continue
+        pid = obj.get("id")
+        try:
+            pid_s = str(pid)
+        except Exception:
+            pid_s = ""
+        if not pid_s:
+            continue
+        out.append((pid_s, text))
     return out
 
 
-def _build_documents_from_passages(passages: Sequence[str], group_size: int) -> List[Tuple[int, str]]:
-    docs: List[Tuple[int, str]] = []
+def _build_documents_from_passages(passages: Sequence[Tuple[str, str]], group_size: int) -> List[Tuple[int, str, List[str]]]:
+    """将 (id, text) 列表按组聚合，返回 (group_idx, doc_text, id_list)。"""
+    docs: List[Tuple[int, str, List[str]]] = []
     gs = max(1, int(group_size))
     total = len(passages)
     for i in range(0, total, gs):
         gidx = i // gs
         chunk = passages[i : i + gs]
-        doc = "\n\n".join(chunk)
-        if doc:
-            docs.append((gidx, doc))
+        ids: List[str] = [pid for (pid, _) in chunk if pid]
+        texts: List[str] = [txt for (_, txt) in chunk if txt]
+        doc = "\n\n".join(texts)
+        if doc and ids:
+            docs.append((gidx, doc, ids))
     return docs
 
 
 async def _worker(
     group_idx: int,
     text: str,
+    source_ids: Sequence[str],
     *,
     collection: str,
     buffer_size: int,
@@ -78,7 +91,7 @@ async def _worker(
         buffer_size=buffer_size,
         breakpoint_percentile_threshold=threshold,
         collection_name=collection,
-        source_doc_id=f"group_{group_idx}",
+        source_doc_id=",".join(source_ids),
         source_doc_name=f"miniwiki_group_{group_idx}",
         source_company="miniwiki",
         rule_chunk_size=rule_chunk_size,
@@ -122,14 +135,15 @@ async def run_miniwiki(
     inserted_docs = 0
     failed_groups: set[int] = set()
 
-    async def process_one(gidx: int, doc_text: str) -> None:
+    async def process_one(gidx: int, doc_text: str, id_list: Sequence[str]) -> None:
         nonlocal processed_groups, inserted_docs
-        LOGGER.info("即将处理分组 group=%d 文本长度=%d", gidx, len(doc_text))
-        print(json.dumps({"processing_group": gidx}, ensure_ascii=False))
+        LOGGER.info("即将处理分组 group=%d 文本长度=%d ids=%s", gidx, len(doc_text), ",".join(list(id_list)[:5]) + ("..." if len(id_list) > 5 else ""))
+        print(json.dumps({"processing_group": gidx, "ids": id_list}, ensure_ascii=False))
         try:
             res = await _worker(
                 group_idx=gidx,
                 text=doc_text,
+                source_ids=id_list,
                 collection=collection,
                 buffer_size=buffer_size,
                 threshold=threshold,
@@ -164,11 +178,11 @@ async def run_miniwiki(
                 )
             )
 
-    async def submit(gidx: int, doc_text: str) -> None:
+    async def submit(gidx: int, doc_text: str, id_list: Sequence[str]) -> None:
         async with semaphore:
-            await process_one(gidx, doc_text)
+            await process_one(gidx, doc_text, id_list)
 
-    tasks = [asyncio.create_task(submit(g, t)) for g, t in groups]
+    tasks = [asyncio.create_task(submit(g, t, ids)) for g, t, ids in groups]
     await asyncio.gather(*tasks, return_exceptions=True)
 
     collection_count = _count_collection_rows(collection)

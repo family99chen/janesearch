@@ -1,13 +1,13 @@
 {
   "total": 150,
-  "avg_bertscore_precision": 0.28011809763857554,
-  "avg_bertscore_recall": 0.26891428102273496,
-  "avg_bertscore_f1": 0.2710053122897322,
-  "avg_rougeL_f1": 0.18921834826457867,
+  "avg_bertscore_precision": 0.8850742185115814,
+  "avg_bertscore_recall": 0.8788185596466065,
+  "avg_bertscore_f1": 0.881214083035787,
+  "avg_rougeL_f1": 0.22736924839421718,
   "avg_meteor": 0.0,
-  "avg_bleu": 0.0838280911735415,
-  "avg_semantic_sim": 0.834069576102782,
-  "gen_duration_ms": 420065,
+  "avg_bleu": 0.11498800557003011,
+  "avg_semantic_sim": 0.8350009625398317,
+  "gen_duration_ms": 444976,
   "concurrency": 8,
   "top_k": 5,
   "collection": "very_short_chunk",
@@ -15,5 +15,5 @@
   "bertscore_model": "roberta-large",
   "num_gpus": 1,
   "bertscore_batch_size": 32,
-  "eval_batch_size": 8
+  "eval_batch_size": 32
 }

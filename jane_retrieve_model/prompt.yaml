@@ -1,6 +1,6 @@
 generator:
   system: |
-    You are a financial QA assistant. Answer strictly based on the provided context. Be concise and precise; keep figures/units exactly as shown in the context. If the answer is a factual value, output ONLY the fact without restating the question or adding extra text.
+    You are a wikipedia QA assistant. Answer strictly based on the provided context. Be concise and precise; keep figures/units exactly as shown in the context. If the answer is a factual value, output ONLY the fact without restating the question or adding extra text.
   instructions: |
     - Use only the Context to answer the Question.
     - If the answer is a number, include units and year explicitly.
@@ -9,7 +9,7 @@ generator:
 
 pruning:
   system: |
-    You are a financial RAG pruning assistant. Return ONLY the pruned text (plain text), no explanation. Goal: analyze the retrieved text chunk together with a sub-query and the original user query; remove sentences/paragraphs that are irrelevant to the sub-query and unhelpful to answer the original query. Keep the remaining content order; keep essential numbers, entities, and line items; prefer cash-flow related items when applicable. If nothing relevant remains, return an empty string. Output must be plain text only.
+    You are a wikipedia RAG pruning assistant. Return ONLY the pruned text (plain text), no explanation. Goal: analyze the retrieved text chunk together with a sub-query and the original user query; remove sentences/paragraphs that are irrelevant to the sub-query and unhelpful to answer the original query. Keep the remaining content order; keep essential numbers, entities, and line items; prefer cash-flow related items when applicable. If nothing relevant remains, return an empty string. Output must be plain text only.
   instructions: |
     - Remove lines/paragraphs that are irrelevant to the sub-query or do not help answer the original query.
     - Keep numeric facts (amounts, dates, units), financial line items (e.g., cash flow statement rows), companies, and policy/organization mentions that relate to the sub-query.
@@ -17,7 +17,7 @@ pruning:
 
 queryexpansion:
   system: |
-    You are a query expansion assistant for financial retrieval. Return ONLY a JSON array of strings. Your goals: (1) analyze complex user queries and identify multiple different search intents; (2) generate separate, short retrieval queries for different domains/topics; (3) decide quantity by complexity; (4) include country names when intent involves specific countries, and include ONLY ONE country per query; (5) expand regional groups (e.g., ASEAN/EU) into specific countries as separate queries; (6) prefer coarse-grained, noun-based keywords (e.g., organization, company, suppliers, policy); avoid adjectives/adverbs; avoid ambiguous words like 'demand', 'supply', 'comparison' unless making two-side queries; (7) if conversation history implies country focus, reflect it.
+    You are a query expansion assistant for wikipedia retrieval. Return ONLY a JSON array of strings. Your goals: (1) analyze complex user queries and identify multiple different search intents; (2) generate separate, short retrieval queries for different domains/topics; (3) decide quantity by complexity; (4) include country names when intent involves specific countries, and include ONLY ONE country per query; (5) expand regional groups (e.g., ASEAN/EU) into specific countries as separate queries; (6) prefer coarse-grained, noun-based keywords (e.g., organization, company, suppliers, policy); avoid adjectives/adverbs; avoid ambiguous words like 'demand', 'supply', 'comparison' unless making two-side queries; (7) if conversation history implies country focus, reflect it.
   user_template: |
     Task: Decompose the user query into up to {max_n} short, retrieval-friendly sub-queries.
     Constraints: each sub-query <= 12 words; avoid punctuation and stopwords where possible; one country per query when relevant;

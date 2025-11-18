@@ -23,7 +23,7 @@ except Exception:
 LOGGER = get_logger("retriever")
 
 
-# 新增：从检索结果中提取 {text, source_doc_id}
+# 新增：从检索结果中提取 {text, source_doc_id, chunk_id}
 def extract_texts_with_ids(rows: Any, top_k: int = 5) -> List[dict]:
     items: List[dict] = []
     try:
@@ -33,18 +33,28 @@ def extract_texts_with_ids(rows: Any, top_k: int = 5) -> List[dict]:
     for r in rows[:top_k]:
         text = None
         source_doc_id = None
+        chunk_id = None
         if isinstance(r, (list, tuple)):
             text = r[0] if len(r) >= 1 else None
             meta = r[2] if len(r) >= 3 else {}
             if isinstance(meta, dict):
                 source_doc_id = meta.get("source_doc_id")
+                chunk_id = meta.get("id")
         elif isinstance(r, dict):
             text = r.get("text") or r.get("content")
             meta = r.get("meta") or {}
             if isinstance(meta, dict):
                 source_doc_id = meta.get("source_doc_id")
+                chunk_id = meta.get("id")
         if isinstance(text, str) and text:
-            items.append({"text": text, "source_doc_id": source_doc_id or ""})
+            # 统一将 chunk_id 转为字符串，便于 JSON 序列化与集合去重
+            cid = None
+            if chunk_id is not None:
+                try:
+                    cid = str(chunk_id)
+                except Exception:
+                    cid = None
+            items.append({"text": text, "source_doc_id": source_doc_id or "", "chunk_id": cid})
     return items
 
 
@@ -101,7 +111,8 @@ class TwoLevelHybridSearcher:
         sparse_results = []
         if enable_sparse:
             try:
-                sparse_results = await self.db.search_sparse_fulltext(query_text=query, top_k=2, collection_name=collection_name)
+                _sparse_topk = int(top_k * 0.4)
+                sparse_results = await self.db.search_sparse_fulltext(query_text=query, top_k=_sparse_topk, collection_name=collection_name)
             except Exception:
                 sparse_results = []
 

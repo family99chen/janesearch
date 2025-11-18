@@ -1,0 +1,23 @@
+{
+  "total": 100,
+  "accuracy": 0.2,
+  "avg_bertscore_precision": 0.2684260827326216,
+  "avg_bertscore_recall": 0.3807193687348627,
+  "avg_bertscore_f1": 0.3203597370535135,
+  "avg_rougeL_f1": 0.4168209651807636,
+  "avg_meteor": 0.0,
+  "avg_bleu": 0.24066424414779877,
+  "avg_semantic_sim": 0.8725363884988979,
+  "gen_duration_ms": 202108,
+  "concurrency": 8,
+  "top_k": 5,
+  "collection": "miniwiki",
+  "timeout": 30.0,
+  "num_gpus": 1,
+  "bertscore_model": "roberta-large",
+  "bertscore_batch_size": 32,
+  "dataset": "/home/cz/janesearch/miniwiki/rag_mini_wikipedia_qa.jsonl",
+  "sample": 100,
+  "seed": 42,
+  "report": "/home/cz/janesearch/jane_retrieve_model/evaluated_data/miniwiki_report.jsonl"
+}

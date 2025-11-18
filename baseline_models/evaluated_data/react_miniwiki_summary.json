@@ -1,0 +1,16 @@
+{
+  "total": 100,
+  "avg_bertscore_precision": 0.8989467048645019,
+  "avg_bertscore_recall": 0.9040459930896759,
+  "avg_bertscore_f1": 0.9008206170797348,
+  "avg_rougeL_f1": 0.5310780566247676,
+  "avg_meteor": 0.0,
+  "avg_bleu": 0.24884148874278075,
+  "avg_semantic_sim": 0.876983546589141,
+  "gen_duration_ms": 586500,
+  "collection": "miniwiki",
+  "search_mode": "cos",
+  "top_k_search": 5,
+  "top_k_lookup": 3,
+  "eval_batch_size": 32
+}

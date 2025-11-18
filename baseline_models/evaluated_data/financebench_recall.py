@@ -163,6 +163,15 @@ def main() -> None:
     processed = 0
     hit = 0
     start_all = time.monotonic()
+    # 收集每个 query 的检索 chunk id（source_doc_id）列表，供 summary 写出
+    retrieved_ids_by_query: List[Dict[str, Any]] = []
+    # 覆盖率（宏平均）：收集每条 query 的 coverage = matched/retrieved，再取平均
+    per_query_coverages: List[float] = []
+    # 覆盖率（语料级/全局）：不去重与去重
+    total_retrieved_docs = 0
+    total_matched_docs = 0
+    unique_retrieved_ids = set()
+    unique_matched_ids = set()
 
     for bidx, s in enumerate(range(0, total, eval_bs), 1):
         e = min(total, s + eval_bs)
@@ -198,14 +207,32 @@ def main() -> None:
             q = str(obj.get("question") or obj.get("query") or "")
             # 基于 source_doc_id 的召回
             matched_indices_by_id: List[int] = []
+            retrieved_ids: List[str] = []
             for i, it in enumerate(retrieved):
                 sid = (it.get("source_doc_id") or "") if isinstance(it, dict) else ""
+                if sid:
+                    retrieved_ids.append(str(sid))
                 if sid and sid == qid:
                     matched_indices_by_id.append(i)
 
             success = 1 if matched_indices_by_id else 0
             hit += success
             processed += 1
+            # 该条 query 的不去重覆盖率
+            _den = float(len(retrieved))
+            _num = float(len(matched_indices_by_id))
+            cov = (_num / _den) if _den > 0 else 0.0
+            per_query_coverages.append(cov)
+            # 全局不去重统计
+            total_retrieved_docs += len(retrieved)
+            total_matched_docs += len(matched_indices_by_id)
+            # 全局去重统计（按 source_doc_id 去重）
+            for _sid in retrieved_ids:
+                if isinstance(_sid, str) and _sid:
+                    unique_retrieved_ids.add(_sid)
+            if success:
+                # 命中时将该 query id 也计入 matched 集合（一个 query 只需记一次）
+                unique_matched_ids.add(qid)
 
             rows.append(
                 {
@@ -217,11 +244,27 @@ def main() -> None:
                     "success": success,
                 }
             )
+            # 记录到汇总详情
+            retrieved_ids_by_query.append(
+                {
+                    "financebench_id": qid,
+                    "retrieved_ids": retrieved_ids,
+                    "matched_indices_by_id": matched_indices_by_id,
+                    "clue_coverage_per_query": cov,
+                    "success": success,
+                }
+            )
 
         _append_jsonl(out_report, rows)
         LOGGER.info("[recall] 批次 %d/%d 完成：累计 %d/%d，召回率=%.4f", bidx, num_batches, processed, total, (hit / processed) if processed else 0.0)
 
     recall = (hit / processed) if processed else 0.0
+    # 覆盖率（宏平均）：对每条 query 的覆盖率取平均
+    clue_coverage = (sum(per_query_coverages) / len(per_query_coverages)) if per_query_coverages else 0.0
+    # 覆盖率（语料级/全局）：不去重与去重
+    clue_coverage_corpus = (total_matched_docs / total_retrieved_docs) if total_retrieved_docs > 0 else 0.0
+    denom_dedup = len(unique_retrieved_ids)
+    clue_coverage_dedup_corpus = (len(unique_matched_ids) / denom_dedup) if denom_dedup > 0 else 0.0
     duration_ms = int((time.monotonic() - start_all) * 1000)
     out_summary.write_text(
         json.dumps(
@@ -229,10 +272,15 @@ def main() -> None:
                 "total": processed,
                 "hit": hit,
                 "recall": recall,
+                "clue_coverage": clue_coverage,
+                # 追加语料级（全局）覆盖率：不去重/去重
+                "clue_coverage_corpus": clue_coverage_corpus,
+                "clue_coverage_dedup_corpus": clue_coverage_dedup_corpus,
                 "duration_ms": duration_ms,
                 "top_k": args.top_k,
                 "retriever": args.retriever,
                 "collection": args.collection,
+                "retrieved_ids_by_query": retrieved_ids_by_query,
             },
             ensure_ascii=False,
             indent=2,

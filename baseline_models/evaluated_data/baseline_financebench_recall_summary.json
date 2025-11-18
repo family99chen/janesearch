@@ -1,0 +1,1853 @@
+{
+  "total": 150,
+  "hit": 84,
+  "recall": 0.56,
+  "clue_coverage": 0.23333333333333323,
+  "clue_coverage_corpus": 0.23333333333333334,
+  "clue_coverage_dedup_corpus": 0.75,
+  "duration_ms": 7307,
+  "top_k": 3,
+  "retriever": "hybrid",
+  "collection": "very_short_chunk",
+  "retrieved_ids_by_query": [
+    {
+      "financebench_id": "financebench_id_03029",
+      "retrieved_ids": [
+        "financebench_id_00499",
+        "financebench_id_03029",
+        "financebench_id_01009"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_04672",
+      "retrieved_ids": [
+        "financebench_id_01328",
+        "financebench_id_02416",
+        "financebench_id_01009"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00499",
+      "retrieved_ids": [
+        "financebench_id_00499",
+        "financebench_id_00215",
+        "financebench_id_01858"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01226",
+      "retrieved_ids": [
+        "financebench_id_01107",
+        "financebench_id_00283",
+        "financebench_id_02419"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_01865",
+      "retrieved_ids": [
+        "financebench_id_01091",
+        "financebench_id_00956",
+        "financebench_id_00956"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00807",
+      "retrieved_ids": [
+        "financebench_id_00807",
+        "financebench_id_01091",
+        "financebench_id_01107"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00941",
+      "retrieved_ids": [
+        "financebench_id_00941",
+        "financebench_id_00476",
+        "financebench_id_00746"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01858",
+      "retrieved_ids": [
+        "financebench_id_01858",
+        "financebench_id_01254",
+        "financebench_id_02416"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_02987",
+      "retrieved_ids": [
+        "financebench_id_02416",
+        "financebench_id_01009",
+        "financebench_id_01290"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_07966",
+      "retrieved_ids": [
+        "financebench_id_02987",
+        "financebench_id_01009",
+        "financebench_id_01163"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_04735",
+      "retrieved_ids": [
+        "financebench_id_03856",
+        "financebench_id_00591",
+        "financebench_id_01163"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_07507",
+      "retrieved_ids": [
+        "financebench_id_00438",
+        "financebench_id_01009",
+        "financebench_id_00288"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_03856",
+      "retrieved_ids": [
+        "financebench_id_03856",
+        "financebench_id_00591",
+        "financebench_id_03029"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00438",
+      "retrieved_ids": [
+        "financebench_id_00438",
+        "financebench_id_02416",
+        "financebench_id_01107"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00591",
+      "retrieved_ids": [
+        "financebench_id_00438",
+        "financebench_id_00591",
+        "financebench_id_01902"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01319",
+      "retrieved_ids": [
+        "financebench_id_01936",
+        "financebench_id_01319",
+        "financebench_id_00540"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00540",
+      "retrieved_ids": [
+        "financebench_id_00494",
+        "financebench_id_00757",
+        "financebench_id_00605"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_10420",
+      "retrieved_ids": [
+        "financebench_id_02024",
+        "financebench_id_02024",
+        "financebench_id_01009"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_06655",
+      "retrieved_ids": [
+        "financebench_id_06655",
+        "financebench_id_00407",
+        "financebench_id_00859"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_08135",
+      "retrieved_ids": [
+        "financebench_id_06655",
+        "financebench_id_08135",
+        "financebench_id_01009"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_08286",
+      "retrieved_ids": [
+        "financebench_id_01009",
+        "financebench_id_01290",
+        "financebench_id_00464"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_03882",
+      "retrieved_ids": [
+        "financebench_id_00684",
+        "financebench_id_02416",
+        "financebench_id_01328"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_01935",
+      "retrieved_ids": [
+        "financebench_id_01935",
+        "financebench_id_01935",
+        "financebench_id_01935"
+      ],
+      "matched_indices_by_id": [
+        0,
+        1,
+        2
+      ],
+      "clue_coverage_per_query": 1.0,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00799",
+      "retrieved_ids": [
+        "financebench_id_01107",
+        "financebench_id_01107",
+        "financebench_id_01107"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_01079",
+      "retrieved_ids": [
+        "financebench_id_01079",
+        "financebench_id_01148",
+        "financebench_id_01198"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01148",
+      "retrieved_ids": [
+        "financebench_id_01148",
+        "financebench_id_01935",
+        "financebench_id_01091"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00684",
+      "retrieved_ids": [
+        "financebench_id_00684",
+        "financebench_id_00917",
+        "financebench_id_01198"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01936",
+      "retrieved_ids": [
+        "financebench_id_03882",
+        "financebench_id_01936",
+        "financebench_id_01935"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01928",
+      "retrieved_ids": [
+        "financebench_id_01928",
+        "financebench_id_01484",
+        "financebench_id_00288"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01930",
+      "retrieved_ids": [
+        "financebench_id_00494",
+        "financebench_id_01930",
+        "financebench_id_00283"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_03069",
+      "retrieved_ids": [
+        "financebench_id_03069",
+        "financebench_id_02024",
+        "financebench_id_00494"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00222",
+      "retrieved_ids": [
+        "financebench_id_01091",
+        "financebench_id_01107",
+        "financebench_id_01107"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00995",
+      "retrieved_ids": [
+        "financebench_id_01198",
+        "financebench_id_00917",
+        "financebench_id_00206"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_01198",
+      "retrieved_ids": [
+        "financebench_id_00995",
+        "financebench_id_00995",
+        "financebench_id_01902"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00917",
+      "retrieved_ids": [
+        "financebench_id_01107",
+        "financebench_id_00917",
+        "financebench_id_01198"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01279",
+      "retrieved_ids": [
+        "financebench_id_03069",
+        "financebench_id_03849",
+        "financebench_id_00995"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00563",
+      "retrieved_ids": [
+        "financebench_id_01198",
+        "financebench_id_00917",
+        "financebench_id_01198"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00757",
+      "retrieved_ids": [
+        "financebench_id_00995",
+        "financebench_id_00288",
+        "financebench_id_01198"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00476",
+      "retrieved_ids": [
+        "financebench_id_00476",
+        "financebench_id_00476",
+        "financebench_id_00941"
+      ],
+      "matched_indices_by_id": [
+        0,
+        1
+      ],
+      "clue_coverage_per_query": 0.6666666666666666,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01028",
+      "retrieved_ids": [
+        "financebench_id_01028",
+        "financebench_id_00476",
+        "financebench_id_01474"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00723",
+      "retrieved_ids": [
+        "financebench_id_01107",
+        "financebench_id_00724",
+        "financebench_id_01107"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00720",
+      "retrieved_ids": [
+        "financebench_id_01346",
+        "financebench_id_00917",
+        "financebench_id_01198"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_01351",
+      "retrieved_ids": [
+        "financebench_id_00288",
+        "financebench_id_00563",
+        "financebench_id_00605"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_01964",
+      "retrieved_ids": [
+        "financebench_id_00407",
+        "financebench_id_01936",
+        "financebench_id_00476"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_01981",
+      "retrieved_ids": [
+        "financebench_id_01981",
+        "financebench_id_01981",
+        "financebench_id_00476"
+      ],
+      "matched_indices_by_id": [
+        0,
+        1
+      ],
+      "clue_coverage_per_query": 0.6666666666666666,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_05718",
+      "retrieved_ids": [
+        "financebench_id_04254",
+        "financebench_id_05718",
+        "financebench_id_00070"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_04254",
+      "retrieved_ids": [
+        "financebench_id_04254",
+        "financebench_id_05718",
+        "financebench_id_03029"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00070",
+      "retrieved_ids": [
+        "financebench_id_00070",
+        "financebench_id_04254",
+        "financebench_id_00288"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_02608",
+      "retrieved_ids": [
+        "financebench_id_01009",
+        "financebench_id_01077",
+        "financebench_id_00839"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_04417",
+      "retrieved_ids": [
+        "financebench_id_01328",
+        "financebench_id_00605",
+        "financebench_id_00603"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00685",
+      "retrieved_ids": [
+        "financebench_id_01902",
+        "financebench_id_02416",
+        "financebench_id_01107"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_01077",
+      "retrieved_ids": [
+        "financebench_id_01079",
+        "financebench_id_01902",
+        "financebench_id_01198"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_01275",
+      "retrieved_ids": [
+        "financebench_id_06741",
+        "financebench_id_03849",
+        "financebench_id_07966"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00288",
+      "retrieved_ids": [
+        "financebench_id_00288",
+        "financebench_id_00407",
+        "financebench_id_00407"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00460",
+      "retrieved_ids": [
+        "financebench_id_00460",
+        "financebench_id_00460",
+        "financebench_id_01077"
+      ],
+      "matched_indices_by_id": [
+        0,
+        1
+      ],
+      "clue_coverage_per_query": 0.6666666666666666,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01902",
+      "retrieved_ids": [
+        "financebench_id_00460",
+        "financebench_id_01902",
+        "financebench_id_00460"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_04660",
+      "retrieved_ids": [
+        "financebench_id_04660",
+        "financebench_id_00288",
+        "financebench_id_01935"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_03838",
+      "retrieved_ids": [
+        "financebench_id_03838",
+        "financebench_id_01009",
+        "financebench_id_01902"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_07661",
+      "retrieved_ids": [
+        "financebench_id_07661",
+        "financebench_id_03029",
+        "financebench_id_01163"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_10285",
+      "retrieved_ids": [
+        "financebench_id_01163",
+        "financebench_id_01009",
+        "financebench_id_02416"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00517",
+      "retrieved_ids": [
+        "financebench_id_00585",
+        "financebench_id_00517",
+        "financebench_id_01077"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01091",
+      "retrieved_ids": [
+        "financebench_id_01091",
+        "financebench_id_01091",
+        "financebench_id_01254"
+      ],
+      "matched_indices_by_id": [
+        0,
+        1
+      ],
+      "clue_coverage_per_query": 0.6666666666666666,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00678",
+      "retrieved_ids": [
+        "financebench_id_01346",
+        "financebench_id_00917",
+        "financebench_id_01198"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_01290",
+      "retrieved_ids": [
+        "financebench_id_00517",
+        "financebench_id_00757",
+        "financebench_id_02024"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00464",
+      "retrieved_ids": [
+        "financebench_id_01290",
+        "financebench_id_00464",
+        "financebench_id_01290"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00494",
+      "retrieved_ids": [
+        "financebench_id_00494",
+        "financebench_id_00494",
+        "financebench_id_00494"
+      ],
+      "matched_indices_by_id": [
+        0,
+        1,
+        2
+      ],
+      "clue_coverage_per_query": 1.0,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00585",
+      "retrieved_ids": [
+        "financebench_id_00288",
+        "financebench_id_00605",
+        "financebench_id_00603"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_03473",
+      "retrieved_ids": [
+        "financebench_id_03473",
+        "financebench_id_02024",
+        "financebench_id_02024"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_09724",
+      "retrieved_ids": [
+        "financebench_id_09724",
+        "financebench_id_01009",
+        "financebench_id_01935"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_06272",
+      "retrieved_ids": [
+        "financebench_id_09724",
+        "financebench_id_06272",
+        "financebench_id_01163"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_10130",
+      "retrieved_ids": [
+        "financebench_id_10130",
+        "financebench_id_00407",
+        "financebench_id_01009"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_02981",
+      "retrieved_ids": [
+        "financebench_id_01346",
+        "financebench_id_01009",
+        "financebench_id_00563"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_01346",
+      "retrieved_ids": [
+        "financebench_id_01346",
+        "financebench_id_00288",
+        "financebench_id_00563"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00005",
+      "retrieved_ids": [
+        "financebench_id_01107",
+        "financebench_id_00288",
+        "financebench_id_00283"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_04209",
+      "retrieved_ids": [
+        "financebench_id_02416",
+        "financebench_id_00605",
+        "financebench_id_00603"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_05915",
+      "retrieved_ids": [
+        "financebench_id_00790",
+        "financebench_id_05915",
+        "financebench_id_01009"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00790",
+      "retrieved_ids": [
+        "financebench_id_00790",
+        "financebench_id_00790",
+        "financebench_id_01107"
+      ],
+      "matched_indices_by_id": [
+        0,
+        1
+      ],
+      "clue_coverage_per_query": 0.6666666666666666,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01107",
+      "retrieved_ids": [
+        "financebench_id_01107",
+        "financebench_id_01107",
+        "financebench_id_01244"
+      ],
+      "matched_indices_by_id": [
+        0,
+        1
+      ],
+      "clue_coverage_per_query": 0.6666666666666666,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01244",
+      "retrieved_ids": [
+        "financebench_id_01244",
+        "financebench_id_01244",
+        "financebench_id_01107"
+      ],
+      "matched_indices_by_id": [
+        0,
+        1
+      ],
+      "clue_coverage_per_query": 0.6666666666666666,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00839",
+      "retrieved_ids": [
+        "financebench_id_00822",
+        "financebench_id_00839",
+        "financebench_id_00494"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00822",
+      "retrieved_ids": [
+        "financebench_id_00822",
+        "financebench_id_01482",
+        "financebench_id_00822"
+      ],
+      "matched_indices_by_id": [
+        0,
+        2
+      ],
+      "clue_coverage_per_query": 0.6666666666666666,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_04103",
+      "retrieved_ids": [
+        "financebench_id_00407",
+        "financebench_id_00859",
+        "financebench_id_02416"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_03471",
+      "retrieved_ids": [
+        "financebench_id_01009",
+        "financebench_id_00288",
+        "financebench_id_01328"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_04854",
+      "retrieved_ids": [
+        "financebench_id_04854",
+        "financebench_id_00283",
+        "financebench_id_02419"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_10136",
+      "retrieved_ids": [
+        "financebench_id_01163",
+        "financebench_id_03029",
+        "financebench_id_00859"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00956",
+      "retrieved_ids": [
+        "financebench_id_00651",
+        "financebench_id_01490",
+        "financebench_id_01488"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00669",
+      "retrieved_ids": [
+        "financebench_id_01346",
+        "financebench_id_00651",
+        "financebench_id_00917"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00711",
+      "retrieved_ids": [
+        "financebench_id_01484",
+        "financebench_id_00494",
+        "financebench_id_01077"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00651",
+      "retrieved_ids": [
+        "financebench_id_01490",
+        "financebench_id_01491",
+        "financebench_id_00651"
+      ],
+      "matched_indices_by_id": [
+        2
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01484",
+      "retrieved_ids": [
+        "financebench_id_00956",
+        "financebench_id_00956",
+        "financebench_id_00956"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_01488",
+      "retrieved_ids": [
+        "financebench_id_00839",
+        "financebench_id_00995",
+        "financebench_id_00839"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_01490",
+      "retrieved_ids": [
+        "financebench_id_01491",
+        "financebench_id_01490",
+        "financebench_id_01488"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01491",
+      "retrieved_ids": [
+        "financebench_id_01491",
+        "financebench_id_01490",
+        "financebench_id_01488"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01487",
+      "retrieved_ids": [
+        "financebench_id_01487",
+        "financebench_id_01858",
+        "financebench_id_00601"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00299",
+      "retrieved_ids": [
+        "financebench_id_00206",
+        "financebench_id_01079",
+        "financebench_id_01865"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_02119",
+      "retrieved_ids": [
+        "financebench_id_00476",
+        "financebench_id_02416",
+        "financebench_id_01107"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00206",
+      "retrieved_ids": [
+        "financebench_id_02416",
+        "financebench_id_01107",
+        "financebench_id_01107"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00394",
+      "retrieved_ids": [
+        "financebench_id_01865",
+        "financebench_id_00206",
+        "financebench_id_01079"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_02049",
+      "retrieved_ids": [
+        "financebench_id_02049",
+        "financebench_id_02049",
+        "financebench_id_00460"
+      ],
+      "matched_indices_by_id": [
+        0,
+        1
+      ],
+      "clue_coverage_per_query": 0.6666666666666666,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_10499",
+      "retrieved_ids": [
+        "financebench_id_00563",
+        "financebench_id_01077",
+        "financebench_id_00605"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_04412",
+      "retrieved_ids": [
+        "financebench_id_03031",
+        "financebench_id_04412",
+        "financebench_id_00206"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_03031",
+      "retrieved_ids": [
+        "financebench_id_03031",
+        "financebench_id_04412",
+        "financebench_id_00288"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_03718",
+      "retrieved_ids": [
+        "financebench_id_03718",
+        "financebench_id_01009",
+        "financebench_id_00288"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_04171",
+      "retrieved_ids": [
+        "financebench_id_04171",
+        "financebench_id_01328",
+        "financebench_id_00807"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_03849",
+      "retrieved_ids": [
+        "financebench_id_00382",
+        "financebench_id_03849",
+        "financebench_id_01009"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01254",
+      "retrieved_ids": [
+        "financebench_id_01911",
+        "financebench_id_01254",
+        "financebench_id_00382"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00382",
+      "retrieved_ids": [
+        "financebench_id_00382",
+        "financebench_id_01912",
+        "financebench_id_01912"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01911",
+      "retrieved_ids": [
+        "financebench_id_00288",
+        "financebench_id_00215",
+        "financebench_id_01928"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_01912",
+      "retrieved_ids": [
+        "financebench_id_01009",
+        "financebench_id_01028",
+        "financebench_id_01079"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00407",
+      "retrieved_ids": [
+        "financebench_id_00407",
+        "financebench_id_00407",
+        "financebench_id_00995"
+      ],
+      "matched_indices_by_id": [
+        0,
+        1
+      ],
+      "clue_coverage_per_query": 0.6666666666666666,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_04700",
+      "retrieved_ids": [
+        "financebench_id_01009",
+        "financebench_id_01107",
+        "financebench_id_01107"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00552",
+      "retrieved_ids": [
+        "financebench_id_00917",
+        "financebench_id_01198",
+        "financebench_id_00746"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_04458",
+      "retrieved_ids": [
+        "financebench_id_01928",
+        "financebench_id_02416",
+        "financebench_id_03029"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_03282",
+      "retrieved_ids": [
+        "financebench_id_03282",
+        "financebench_id_01328",
+        "financebench_id_00407"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_04302",
+      "retrieved_ids": [
+        "financebench_id_04302",
+        "financebench_id_01009",
+        "financebench_id_02416"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_03531",
+      "retrieved_ids": [
+        "financebench_id_04080",
+        "financebench_id_03531",
+        "financebench_id_00499"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_04080",
+      "retrieved_ids": [
+        "financebench_id_01009",
+        "financebench_id_01077",
+        "financebench_id_00563"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_01163",
+      "retrieved_ids": [
+        "financebench_id_01163",
+        "financebench_id_01163",
+        "financebench_id_03849"
+      ],
+      "matched_indices_by_id": [
+        0,
+        1
+      ],
+      "clue_coverage_per_query": 0.6666666666666666,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00080",
+      "retrieved_ids": [
+        "financebench_id_01107",
+        "financebench_id_00288",
+        "financebench_id_00283"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_04980",
+      "retrieved_ids": [
+        "financebench_id_03620",
+        "financebench_id_02416",
+        "financebench_id_01009"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_01009",
+      "retrieved_ids": [
+        "financebench_id_01474",
+        "financebench_id_01476",
+        "financebench_id_01009"
+      ],
+      "matched_indices_by_id": [
+        2
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00735",
+      "retrieved_ids": [
+        "financebench_id_01009",
+        "financebench_id_01290",
+        "financebench_id_00464"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_01328",
+      "retrieved_ids": [
+        "financebench_id_01936",
+        "financebench_id_01328",
+        "financebench_id_01858"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_03620",
+      "retrieved_ids": [
+        "financebench_id_04481",
+        "financebench_id_03620",
+        "financebench_id_04980"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_04481",
+      "retrieved_ids": [
+        "financebench_id_03029",
+        "financebench_id_00283",
+        "financebench_id_02419"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_01482",
+      "retrieved_ids": [
+        "financebench_id_01482",
+        "financebench_id_01482",
+        "financebench_id_01482"
+      ],
+      "matched_indices_by_id": [
+        0,
+        1,
+        2
+      ],
+      "clue_coverage_per_query": 1.0,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00705",
+      "retrieved_ids": [
+        "financebench_id_00705",
+        "financebench_id_00882",
+        "financebench_id_00882"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00882",
+      "retrieved_ids": [
+        "financebench_id_00882",
+        "financebench_id_00882",
+        "financebench_id_00705"
+      ],
+      "matched_indices_by_id": [
+        0,
+        1
+      ],
+      "clue_coverage_per_query": 0.6666666666666666,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01474",
+      "retrieved_ids": [
+        "financebench_id_01474",
+        "financebench_id_01476",
+        "financebench_id_01476"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_01476",
+      "retrieved_ids": [
+        "financebench_id_01474",
+        "financebench_id_01476",
+        "financebench_id_01474"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00302",
+      "retrieved_ids": [
+        "financebench_id_00302",
+        "financebench_id_01107",
+        "financebench_id_01107"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00702",
+      "retrieved_ids": [
+        "financebench_id_02416",
+        "financebench_id_00702",
+        "financebench_id_01009"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_02416",
+      "retrieved_ids": [
+        "financebench_id_00724",
+        "financebench_id_02416",
+        "financebench_id_01009"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00283",
+      "retrieved_ids": [
+        "financebench_id_02419",
+        "financebench_id_00283",
+        "financebench_id_02416"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00724",
+      "retrieved_ids": [
+        "financebench_id_00302",
+        "financebench_id_01028",
+        "financebench_id_01981"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_02419",
+      "retrieved_ids": [
+        "financebench_id_00206",
+        "financebench_id_00757",
+        "financebench_id_01091"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00746",
+      "retrieved_ids": [
+        "financebench_id_00746",
+        "financebench_id_00746",
+        "financebench_id_00476"
+      ],
+      "matched_indices_by_id": [
+        0,
+        1
+      ],
+      "clue_coverage_per_query": 0.6666666666666666,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00521",
+      "retrieved_ids": [
+        "financebench_id_00839",
+        "financebench_id_00839",
+        "financebench_id_01079"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00601",
+      "retrieved_ids": [
+        "financebench_id_00606",
+        "financebench_id_01858",
+        "financebench_id_01226"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00603",
+      "retrieved_ids": [
+        "financebench_id_00605",
+        "financebench_id_00603",
+        "financebench_id_00407"
+      ],
+      "matched_indices_by_id": [
+        1
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00605",
+      "retrieved_ids": [
+        "financebench_id_01981",
+        "financebench_id_01981",
+        "financebench_id_01858"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00606",
+      "retrieved_ids": [
+        "financebench_id_01858",
+        "financebench_id_01487",
+        "financebench_id_00839"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00859",
+      "retrieved_ids": [
+        "financebench_id_00859",
+        "financebench_id_02024",
+        "financebench_id_01981"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_02024",
+      "retrieved_ids": [
+        "financebench_id_02024",
+        "financebench_id_02024",
+        "financebench_id_02416"
+      ],
+      "matched_indices_by_id": [
+        0,
+        1
+      ],
+      "clue_coverage_per_query": 0.6666666666666666,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00216",
+      "retrieved_ids": [
+        "financebench_id_01091",
+        "financebench_id_01107",
+        "financebench_id_01107"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_00215",
+      "retrieved_ids": [
+        "financebench_id_00215",
+        "financebench_id_00563",
+        "financebench_id_00215"
+      ],
+      "matched_indices_by_id": [
+        0,
+        2
+      ],
+      "clue_coverage_per_query": 0.6666666666666666,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_00566",
+      "retrieved_ids": [
+        "financebench_id_00566",
+        "financebench_id_00917",
+        "financebench_id_01198"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_06247",
+      "retrieved_ids": [
+        "financebench_id_06247",
+        "financebench_id_01009",
+        "financebench_id_02024"
+      ],
+      "matched_indices_by_id": [
+        0
+      ],
+      "clue_coverage_per_query": 0.3333333333333333,
+      "success": 1
+    },
+    {
+      "financebench_id": "financebench_id_04784",
+      "retrieved_ids": [
+        "financebench_id_06741",
+        "financebench_id_01009",
+        "financebench_id_02024"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    },
+    {
+      "financebench_id": "financebench_id_06741",
+      "retrieved_ids": [
+        "financebench_id_01009",
+        "financebench_id_03029",
+        "financebench_id_01163"
+      ],
+      "matched_indices_by_id": [],
+      "clue_coverage_per_query": 0.0,
+      "success": 0
+    }
+  ]
+}

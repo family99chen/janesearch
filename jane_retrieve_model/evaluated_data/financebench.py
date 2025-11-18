@@ -215,7 +215,7 @@ def _bertscore_chunk(
         model_type=model_type,
         device=device,
         batch_size=batch_size,
-        rescale_with_baseline=True,
+        rescale_with_baseline=False,
     )
     out: List[Tuple[float, float, float]] = []
     for p, r, f in zip(P, R, F):

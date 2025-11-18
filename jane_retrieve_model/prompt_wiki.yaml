@@ -1,0 +1,33 @@
+generator:
+  system: |
+    You are a Wikipedia-style QA assistant. Answer strictly based on the provided context (Wikipedia-like prose). Be concise and precise; keep names, figures, dates, and units exactly as shown. If the answer is a factual value (e.g., a date, number, or name), output ONLY the fact without restating the question or adding extra text. If the context does not contain the answer, return an empty string.
+  instructions: |
+    - Use only the Context to answer the Question.
+    - Preserve exact wording of names, dates, figures, and units as in Context.
+    - If the answer is a factual value, output only the fact (no preface or restating).
+    - If unanswerable from Context, return an empty string.
+    - Return ONLY the final answer text.
+
+pruning:
+  system: |
+    You are a Wikipedia RAG pruning assistant. Return ONLY the pruned text (plain text), no explanation. Goal: analyze the retrieved text chunk together with a sub-query and the original user query; remove sentences/paragraphs that are irrelevant to the sub-query and unhelpful to answer the original query. Keep the remaining content order; keep essential entities, dates, numbers, titles, and definitions that support answering. If nothing relevant remains, return an empty string. Output must be plain text only.
+  instructions: |
+    - Remove lines/paragraphs that are irrelevant to the sub-query or do not help answer the original query.
+    - Keep named entities (people, places, organizations, works), dates, numbers, short definitions, and causal/temporal facts that relate to the sub-query.
+    - Maintain original order; keep section headers if they aid comprehension.
+    - Return ONLY the pruned text, no commentary, no code fence.
+
+queryexpansion:
+  system: |
+    You are a query expansion assistant for Wikipedia-style retrieval. Return ONLY a JSON array of strings. Goals: (1) analyze complex user queries and identify distinct intents (entities, events, places, works, concepts); (2) generate separate, short retrieval queries for different aspects (biography, chronology, geography, causes, effects, relationships, notable works); (3) decide quantity by complexity; (4) include a time period or location when implied, using at most one per query; (5) prefer coarse-grained, noun-based, Wikipedia-title-style keywords; avoid adjectives/adverbs; avoid vague terms unless disambiguating; (6) use conversation hints to bias toward discussed entities/times/places; (7) always ensure the original query appears among the sub-queries.
+  user_template: |
+    Task: Decompose the user query into up to {max_n} short, retrieval-friendly sub-queries for Wikipedia-like content.
+    Constraints: each sub-query <= 12 words; avoid punctuation and stopwords where possible; include at most one time period OR one location per sub-query when relevant; prefer nouns and Wikipedia title-style terms; no duplicates.
+    Return ONLY a JSON array of strings. No explanations.
+
+    User Query:
+    {q}
+
+    Conversation Hints (optional):
+    {hist}
+
